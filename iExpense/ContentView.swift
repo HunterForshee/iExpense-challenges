@@ -11,6 +11,7 @@ struct ExpenseItem: Identifiable, Codable {
     var id = UUID()
     let name: String
     let type: String
+    let currency: String
     let amount: Double
 }
 
@@ -36,6 +37,9 @@ class Expenses {
 }
 
 struct ContentView: View {
+    
+    
+    
     @State private var expenses = Expenses()
     
     @State private var showingAddExpense = false
@@ -50,9 +54,12 @@ struct ContentView: View {
                                 .font(.headline)
                             Text(item.type)
                         }
-
+                        
                         Spacer()
-                        Text(item.amount, format: .currency(code: "USD"))
+                        Text(item.amount, format: .currency(code: item.currency))
+                            .foregroundStyle(item.amount < 10 ? .green : item.amount < 100 ? .orange : .red)
+                            
+
                     }
                 }
                 .onDelete(perform: removeItems)
